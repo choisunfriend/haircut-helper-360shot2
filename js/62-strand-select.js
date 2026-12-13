@@ -296,7 +296,7 @@ var STRAND_SELECT = (function () {
     }
     var _0x1025e4 = null, _0x4a4647 = null, _0x2dc821 = 0x0;
     function _0x4af7f2() {
-        !_0x1025e4 && (_0x1025e4 = document['createElement']('canvas'), _0x1025e4['id'] = 'strandSelectHL', _0x1025e4['style']['cssText'] = 'position:fixed;left:0;top:0;pointer-events:none;z-index:58;display:none;', document['body']['appendChild'](_0x1025e4)), !_0x4a4647 && (_0x4a4647 = document['createElement']('div'), _0x4a4647['id'] = 'strandSelectCursor', _0x4a4647['style']['cssText'] = 'position:fixed;left:0;top:0;pointer-events:none;z-index:61;display:none;border-radius:50%;' + 'border:2px\x20solid\x20rgba(255,255,255,.7);box-shadow:0\x200\x200\x201px\x20rgba(0,0,0,.45),inset\x200\x200\x200\x201px\x20rgba(0,0,0,.35);background:rgba(255,255,255,.08);', document['body']['appendChild'](_0x4a4647));
+        !_0x1025e4 && (_0x1025e4 = document['createElement']('canvas'), _0x1025e4['id'] = 'strandSelectHL', _0x1025e4['style']['cssText'] = 'position:fixed;left:0;top:0;pointer-events:none;z-index:58;display:none;', document['body']['appendChild'](_0x1025e4)), !_0x4a4647 && (_0x4a4647 = document['createElement']('div'), _0x4a4647['id'] = 'strandSelectCursor', _0x4a4647['style']['cssText'] = 'position:fixed;left:0;top:0;pointer-events:none;z-index:61;display:none;border-radius:50%;' + 'border:2px\x20solid\x20rgba(255,214,64,.95);box-shadow:0\x200\x200\x201px\x20rgba(0,0,0,.45),inset\x200\x200\x200\x201px\x20rgba(0,0,0,.35);background:rgba(255,214,64,.12);', document['body']['appendChild'](_0x4a4647));
     }
     function _0x19ac70(_0xa3ec85, _0x4bb491) {
         _0x4af7f2();
@@ -325,7 +325,7 @@ var STRAND_SELECT = (function () {
         var _0x5034d9 = _0x1025e4['getContext']('2d');
         _0x5034d9['setTransform'](_0x4b4a46, 0x0, 0x0, _0x4b4a46, 0x0, 0x0), _0x5034d9['clearRect'](0x0, 0x0, _0x1e3cc5, _0x1cd7cc);
         var _0x498afa = _0x132fd5['renderer']['domElement']['getBoundingClientRect']();
-        _0x5034d9['save'](), _0x5034d9['beginPath'](), _0x5034d9['rect'](_0x498afa['left'], _0x498afa['top'], _0x498afa['width'], _0x498afa['height']), _0x5034d9['clip'](), _0x5034d9['lineJoin'] = 'round', _0x5034d9['lineCap'] = 'round', _0x5034d9['strokeStyle'] = 'rgba(255,255,255,.35)', _0x5034d9['lineWidth'] = 1.6, _0x5034d9['beginPath']();
+        _0x5034d9['save'](), _0x5034d9['beginPath'](), _0x5034d9['rect'](_0x498afa['left'], _0x498afa['top'], _0x498afa['width'], _0x498afa['height']), _0x5034d9['clip'](), _0x5034d9['lineJoin'] = 'round', _0x5034d9['lineCap'] = 'round', _0x5034d9['strokeStyle'] = 'rgba(255,206,40,.9)', _0x5034d9['lineWidth'] = 1.6, _0x5034d9['beginPath']();
         var _0x15c6f5 = _0x32574a();
         for (var _0x32897f = 0x0; _0x32897f < _0x15c6f5['length']; _0x32897f++) {
             if (!_0x5a0566(_0x15c6f5[_0x32897f]))
@@ -510,7 +510,7 @@ var STRAND_SELECT = (function () {
         }
         if (_0x302d0f)
             return;
-        _0x302d0f = document['createElement']('style'), _0x302d0f['id'] = 'strandSelectLegacyCss', _0x302d0f['textContent'] = _0x1fdb3f['join'](',') + '{display:none\x20!important;}' + '#strandSelectBar{display:flex;flex-direction:column;gap:10px;}' + '#strandSelectBar\x20.ss-row{display:flex;gap:8px;}' + '#strandSelectBar\x20.ss-row\x20.btn{flex:1;font-size:13px;padding:10px;}' + '#strandSelectBar\x20.ss-row\x20.btn:disabled{opacity:.4;}' + '#strandSelectBar\x20.ss-brush{display:flex;align-items:center;gap:10px;font-size:12px;}' + '#strandSelectBar\x20.ss-brush\x20input{flex:1;accent-color:#ffffff;}' + '#strandSelectBar\x20.ss-dot{flex-shrink:0;border-radius:50%;background:rgba(255,255,255,.6);}' + '#strandSelectBar\x20.ss-count{font-size:11px;opacity:.7;text-align:center;}', document['head']['appendChild'](_0x302d0f);
+        _0x302d0f = document['createElement']('style'), _0x302d0f['id'] = 'strandSelectLegacyCss', _0x302d0f['textContent'] = _0x1fdb3f['join'](',') + '{display:none\x20!important;}' + '#strandSelectBar{display:flex;flex-direction:column;gap:10px;}' + '#strandSelectBar\x20.ss-row{display:flex;gap:8px;}' + '#strandSelectBar\x20.ss-row\x20.btn{flex:1;font-size:13px;padding:10px;}' + '#strandSelectBar\x20.ss-row\x20.btn:disabled{opacity:.4;}' + '#strandSelectBar\x20.ss-brush{display:flex;align-items:center;gap:10px;font-size:12px;}' + '#strandSelectBar\x20.ss-brush\x20input{flex:1;accent-color:#ffce28;}' + '#strandSelectBar\x20.ss-dot{flex-shrink:0;border-radius:50%;background:rgba(255,206,40,.85);}' + '#strandSelectBar\x20.ss-count{font-size:11px;opacity:.7;text-align:center;}', document['head']['appendChild'](_0x302d0f);
     }
     function _0x21e841() {
         var _0x6f875d = document['querySelector']('#screen-adjust\x20.adjust-controls');
@@ -760,7 +760,7 @@ var STRAND_SELECT = (function () {
                 var _0x4e193c = curlStrand3D(_0x36e269, _0x167179['curl'], (typeof _0x167179['wave'] === 'number' ? _0x167179['wave'] : 0x32) / 0x64, typeof _0x167179['curlDir'] === 'number' ? _0x167179['curlDir'] : 0x0);
                 _0x4e193c && _0x4e193c['length'] >= 0x2 && (_0x36e269 = _0x4e193c, _0x3c9a38['curl']++);
             }
-            (_0x36e269 !== _0x4fc429['pts'] || _0x167179['color']) && (_0x59af0e = Object['assign']({}, _0x4fc429, { 'pts': _0x36e269 }), _0x167179['color'] && (_0x59af0e['color'] = _0x167179['color'], _0x59af0e['dye'] = _0x167179['color'], _0x59af0e['colors'] = null, _0x3c9a38['color']++));
+            (_0x36e269 !== _0x4fc429['pts'] || _0x167179['color']) && (_0x59af0e = Object['assign']({}, _0x4fc429, { 'pts': _0x36e269 }), _0x167179['color'] && (_0x59af0e['color'] = _0x167179['color'], _0x59af0e['colors'] = null, _0x3c9a38['color']++));
         } catch (_0x476ab7) {
             _0x3c9a38['fail']++, _0x3979f1('가닥\x20조정', _0x476ab7), _0x59af0e = _0x4fc429;
         }
