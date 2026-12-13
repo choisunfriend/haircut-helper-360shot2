@@ -760,7 +760,7 @@ var STRAND_SELECT = (function () {
                 var _0x4e193c = curlStrand3D(_0x36e269, _0x167179['curl'], (typeof _0x167179['wave'] === 'number' ? _0x167179['wave'] : 0x32) / 0x64, typeof _0x167179['curlDir'] === 'number' ? _0x167179['curlDir'] : 0x0);
                 _0x4e193c && _0x4e193c['length'] >= 0x2 && (_0x36e269 = _0x4e193c, _0x3c9a38['curl']++);
             }
-            (_0x36e269 !== _0x4fc429['pts'] || _0x167179['color']) && (_0x59af0e = Object['assign']({}, _0x4fc429, { 'pts': _0x36e269 }), _0x167179['color'] && (_0x59af0e['color'] = _0x167179['color'], _0x59af0e['colors'] = null, _0x3c9a38['color']++));
+            (_0x36e269 !== _0x4fc429['pts'] || _0x167179['color']) && (_0x59af0e = Object['assign']({}, _0x4fc429, { 'pts': _0x36e269 }), _0x167179['color'] && (_0x59af0e['color'] = _0x167179['color'], _0x59af0e['colors'] = null, _0x59af0e['dye'] = _0x167179['color'], _0x3c9a38['color']++));
         } catch (_0x476ab7) {
             _0x3c9a38['fail']++, _0x3979f1('가닥\x20조정', _0x476ab7), _0x59af0e = _0x4fc429;
         }
