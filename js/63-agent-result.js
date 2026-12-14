@@ -31,10 +31,13 @@ var AGENT_RESULT = (function () {
     bg: '#bdb6af',      // 3D 무대 밝은 색(19-stage-backdrop 의 기본) — 영상엔 투명이 없어서 바탕을 깔아 둠
     vbps: 2500000,      // 영상 비트레이트
     // (2026-12-14) 보낼 곳마다 모양 — 안경(Meta Ray-Ban Display 600×600 HUD)은 검정 = 투명이라
-    //   검정 바탕 + 정사각형에 몸 전체를 맞춰 넣고, 모델 윤곽을 따라 회색 띠(좁은 무대)를 깔아
-    //   검은 머리·옷이 그 위에 보이게 함. band = 띠 두께(화면 폭 대비), stageGray = 띠 밝기(0~1)
+    //   투과형 안경은 검정을 못 그림(빛을 안 쏘면 뒤 풍경이 비침). 보이는 건 픽셀이 내는 빛뿐.
+    //   ① 바탕 검정(= 비침) ② 모델 윤곽을 따라 회색 띠(좁은 무대) — 머리 모양을 잡아 줌
+    //   ③ 모델 픽셀 중 어두운 곳만 밝기를 들어 올림: Y' = Y + shadow·(1-Y)^4, 색은 같은 비율로 곱해 색상·채도 유지.
+    //      검은 머리는 빛을 내며(갈색은 갈색으로) 결의 명암 차가 커지고, 빨강·피부처럼 밝은 색은 거의 그대로.
+    //      band = 띠 두께(폭 대비) · stageGray = 띠 밝기 · shadow = 들어 올림 세기(0~0.4)
     profiles: {
-      glasses: { size: 600, square: true, bg: '#000', band: 0.03, stageGray: 0.45, vbps: 1200000 },
+      glasses: { size: 600, square: true, bg: '#000', band: 0.03, stageGray: 0.45, shadow: 0.25, vbps: 1200000 },
       tv:      { maxH: 1080, vbps: 3000000 },
       chat:    { maxH: 960 }
     },
@@ -101,7 +104,13 @@ var AGENT_RESULT = (function () {
     var cx = cv.getContext('2d');
     var bg = P.bg || stageColor();
     var canFilter = 'filter' in cx;
-    var band = null;
+    var band = null, tone = null;
+    if (P.shadow) {                                  // 모델만 따로 그려 밝기 곡선을 먹인 뒤 얹음(바탕·띠는 그대로)
+      var tcv = document.createElement('canvas'); tcv.width = w; tcv.height = h;
+      var gain = new Float32Array(256);              // 밝기(0~255) → 곱할 배수
+      for (var v = 0; v < 256; v++) { var y = Math.max(v, 1) / 255, y2 = Math.min(1, y + P.shadow * Math.pow(1 - y, 4)); gain[v] = y2 / y; }
+      tone = { cv: tcv, cx: tcv.getContext('2d', { willReadFrequently: true }), gain: gain };
+    }
     if (P.band && canFilter) {
       var bcv = document.createElement('canvas'); bcv.width = w; bcv.height = h;
       var r = Math.max(3, Math.round(w * P.band)), off = [];
@@ -120,7 +129,17 @@ var AGENT_RESULT = (function () {
         band.cx.filter = 'none';
         for (var i = 0; i < band.off.length; i++) cx.drawImage(band.cv, band.off[i][0], band.off[i][1]);
       }
-      cx.drawImage(src, dx, dy, dw, dh);       // 같은 작업 안에서 옮겨야 함(preserveDrawingBuffer 없음)
+      if (tone) {
+        tone.cx.clearRect(0, 0, w, h); tone.cx.drawImage(src, dx, dy, dw, dh);
+        var id = tone.cx.getImageData(dx, dy, dw, dh), d = id.data, G = tone.gain;
+        for (var p = 0; p < d.length; p += 4) {
+          if (!d[p + 3]) continue;
+          var gk = G[(d[p] * 77 + d[p + 1] * 150 + d[p + 2] * 29) >> 8];
+          d[p] = d[p] * gk; d[p + 1] = d[p + 1] * gk; d[p + 2] = d[p + 2] * gk;   // Uint8Clamped 라 255 넘으면 잘림
+        }
+        tone.cx.putImageData(id, dx, dy);
+        cx.drawImage(tone.cv, 0, 0);
+      } else cx.drawImage(src, dx, dy, dw, dh);       // 같은 작업 안에서 옮겨야 함(preserveDrawingBuffer 없음)
     }
     return { cv: cv, draw: draw, w: w, h: h, vbps: P.vbps };
   }
